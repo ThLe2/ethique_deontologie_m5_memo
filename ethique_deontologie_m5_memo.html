@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche mémo — LCB-FT : les dispositifs</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Éthique et déontologie <span>/</span> Module 5</div><h1>LCB-FT : les dispositifs</h1><p class="sous">Fiche mémo — connaissance du client, bénéficiaire effectif, PPE, déclaration de soupçon, gel des avoirs, sanctions</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="ETHIQUE_M5_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Connaître son client</h2>
+<div class="carte">
+<table><thead><tr><th>Étape</th><th>Ce que l'on fait</th><th>Texte</th></tr></thead><tbody>
+<tr><td><b>Identifier</b></td><td>Recueillir l'identité du client et, le cas échéant, du mandataire.</td><td>Art. L. 561-5 CMF</td></tr>
+<tr><td><b>Vérifier</b></td><td>Sur un document officiel en cours de validité, avec photographie. À distance : mesures complémentaires.</td><td>Art. R. 561-5 et R. 561-5-2 CMF</td></tr>
+<tr><td><b>Comprendre</b></td><td>Objet et nature de la relation, profession, revenus, patrimoine.</td><td>Art. L. 561-5-1 CMF</td></tr>
+<tr><td><b>Suivre</b></td><td>Vigilance constante, mise à jour des informations, cohérence des opérations avec le profil.</td><td>Art. L. 561-6 CMF</td></tr>
+<tr><td><b>Conserver</b></td><td>Documents d'identification et d'opérations : <b>5 ans</b>.</td><td>Art. L. 561-12 CMF</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">SI ON NE PEUT PAS</span>Impossible d'identifier le client ou d'obtenir l'information ? On n'entre pas en relation, on n'exécute pas l'opération, et on examine s'il y a lieu de déclarer (art. L. 561-8 CMF).</div>
+</div>
+<h2><span class="num">2 ·</span>Le bénéficiaire effectif</h2>
+<div class="carte">
+<div class="duo"><div><div class="h">La définition</div>La <b>personne physique</b> qui détient, directement ou indirectement, <b>plus de 25 %</b> du capital ou des droits de vote d'une société, ou qui exerce un pouvoir de contrôle (art. R. 561-1 CMF). À défaut, le représentant légal.</div><div><div class="h">Les réflexes</div>Remonter la chaîne des sociétés jusqu'aux personnes physiques ; consulter le <b>registre des bénéficiaires effectifs</b> ; signaler au greffe une divergence avec ce qu'on a recueilli.</div></div>
+</div>
+<h2><span class="num">3 ·</span>Les personnes politiquement exposées</h2>
+<div class="carte">
+<table><thead><tr><th>Qui</th><th>Exemples</th></tr></thead><tbody>
+<tr><td>La personne exerçant ou ayant exercé une fonction importante</td><td>Chef d'État ou de gouvernement, ministre, parlementaire, membre d'une cour suprême, dirigeant de banque centrale, ambassadeur, officier général, dirigeant d'entreprise publique ou d'organisation internationale.</td></tr>
+<tr><td>Les membres de sa famille</td><td>Conjoint ou partenaire, enfants et leurs conjoints, parents.</td></tr>
+<tr><td>Les personnes étroitement associées</td><td>Associé dans une société, bénéficiaire effectif d'une structure commune, relation d'affaires étroite.</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">DURÉE ET VIGILANCE</span>Le statut couvre l'exercice de la fonction et <b>un an</b> après sa cessation (art. R. 561-18 CMF). Il concerne les PPE <b>françaises</b> comme étrangères. Vigilance renforcée : accord d'un membre de la direction, origine du patrimoine et des fonds, surveillance renforcée.</div>
+</div>
+<h2><span class="num">4 ·</span>La déclaration de soupçon</h2>
+<div class="carte">
+<div class="enc"><span class="t">ART. L. 561-15 CMF</span>Les assujettis déclarent à <b>Tracfin</b> les sommes ou opérations dont ils <b>savent, soupçonnent ou ont de bonnes raisons de soupçonner</b> qu'elles proviennent d'une infraction punie de plus d'un an d'emprisonnement ou participent au financement du terrorisme. Pour la fraude fiscale, au moins un des critères de l'article D. 561-32-1 CMF.</div>
+<table><thead><tr><th>Point</th><th>La règle</th></tr></thead><tbody>
+<tr><td>Qui déclare</td><td>Le <b>déclarant</b> désigné auprès de Tracfin ; le collaborateur alerte le correspondant par la voie interne.</td></tr>
+<tr><td>Quand</td><td>En principe <b>avant</b> l'exécution de l'opération ; une opération tentée se déclare aussi.</td></tr>
+<tr><td>Ce qu'il faut</td><td>Un soupçon suffit : ni preuve, ni seuil, ni qualification de l'infraction.</td></tr>
+<tr><td>Opposition</td><td>Tracfin peut s'opposer à l'exécution pendant <b>10 jours ouvrables</b>.</td></tr>
+<tr><td>Protection</td><td>Faite de bonne foi, la déclaration n'engage ni la responsabilité civile ni la responsabilité pénale, et ne viole pas le secret professionnel (art. L. 561-22 CMF).</td></tr>
+</tbody></table>
+</div>
+<h2><span class="num">5 ·</span>L'interdiction de divulgation</h2>
+<div class="carte">
+<div class="duo"><div><div class="h">La règle</div>Il est interdit de révéler au client ou à un tiers l'existence ou le contenu d'une déclaration, ou les suites qui lui sont données (art. L. 561-18 CMF).</div><div><div class="h">La sanction</div><b>22 500 €</b> d'amende (art. L. 574-1 CMF). Le client qui pose la question n'obtient aucune confirmation, ni dans un sens ni dans l'autre.</div></div>
+<div class="enc al"><span class="t">LE BON RÉFLEXE</span>Demander des justificatifs, c'est normal et cela se dit. Évoquer Tracfin, une déclaration ou un « signalement », jamais. La déclaration ne figure pas dans le dossier du client.</div>
+</div>
+<h2><span class="num">6 ·</span>Le gel des avoirs</h2>
+<div class="carte">
+<p>Les mesures de gel, nationales (arrêtés du ministre) ou européennes et onusiennes, visent des personnes et entités liées au terrorisme ou sous sanctions financières. Elles sont publiées au <b>registre national des gels</b> de la direction générale du Trésor (art. L. 562-1 et suivants CMF).</p>
+<table><thead><tr><th>Obligation</th><th>En pratique</th></tr></thead><tbody>
+<tr><td>Filtrer</td><td>Comparer clients, bénéficiaires effectifs et contreparties aux listes, à l'entrée en relation et à chaque mise à jour.</td></tr>
+<tr><td>Geler <b>sans délai</b></td><td>Bloquer les fonds et ressources économiques ; ne rien mettre à disposition de la personne visée.</td></tr>
+<tr><td>Informer</td><td>Prévenir immédiatement la DG Trésor des mesures appliquées.</td></tr>
+</tbody></table>
+</div>
+<h2><span class="num">7 ·</span>Les sanctions</h2>
+<div class="carte">
+<table><thead><tr><th>Qui</th><th>Ce qu'il encourt</th></tr></thead><tbody>
+<tr><td>L'établissement</td><td>Commission des sanctions de l'ACPR : avertissement, blâme, interdiction d'activité, retrait d'agrément, sanction pécuniaire jusqu'à <b>100 M€</b> ou <b>10 %</b> du chiffre d'affaires (art. L. 612-39 CMF).</td></tr>
+<tr><td>Les dirigeants et salariés</td><td>Sanctions disciplinaires ; poursuites pour blanchiment en cas de concours en connaissance de cause ; amende de 22 500 € pour divulgation.</td></tr>
+<tr><td>L'IOBSP</td><td>Sanction de l'ACPR, radiation de l'ORIAS, rupture du mandat.</td></tr>
+</tbody></table>
+</div>
+<h2><span class="num">8 ·</span>Ce qui tombe à l'examen</h2>
+<div class="carte">
+<ol class="q"><li>Identifier, vérifier, comprendre, suivre, conserver 5 ans.</li><li>Bénéficiaire effectif : personne physique, plus de 25 %.</li><li>PPE : famille et proches compris, statut pendant la fonction et un an après.</li><li>Soupçon suffit ; déclaration avant l'opération ; opposition de Tracfin : 10 jours ouvrables.</li><li>Interdiction de divulgation : 22 500 € d'amende.</li><li>Gel des avoirs : sans délai, information de la DG Trésor.</li></ol>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
